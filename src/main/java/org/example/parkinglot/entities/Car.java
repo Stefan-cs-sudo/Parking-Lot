@@ -20,7 +20,7 @@ public class Car {
     @JoinColumn(name = "owner_id")
     private User owner;
 
-    // Getters and Setters
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

@@ -12,7 +12,7 @@
 <main class="container-fluid mt-5">
     <jsp:doBody/>
 </main>
-
+<script src="${pageContext.request.contextPath}/scripts/form-validation.js"></script>
 </body>
 <footer class="bg-dark text-white text-center py-3 mt-auto">
     <div class="container">
