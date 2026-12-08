@@ -43,7 +43,8 @@
                 </div>
             </div>
         </div>
-
+        <c:if test ="${pageContext.request.isUserInRole('WRITE_CARS')}">
         <button class="btn btn-primary btn-lg" type="submit">Save</button>
+        </c:if>
     </form>
 </t:pageTemplate>

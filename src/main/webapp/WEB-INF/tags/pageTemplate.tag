@@ -1,4 +1,3 @@
-
 <%@tag description="base page template" pageEncoding="UTF-8"%>
 <%@attribute name="pageTitle"%>
 <html>
