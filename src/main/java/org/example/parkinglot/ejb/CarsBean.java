@@ -75,6 +75,12 @@ public class CarsBean {
         }
     }
 
+    public long countCars() {
+        LOG.info("countCars");
+        return entityManager.createQuery("SELECT COUNT(c) FROM Car c", Long.class)
+                .getSingleResult();
+    }
+
     public void createCar(String licensePlate, String parkingSpot, Long ownerId) {
         LOG.info("createCar");
 

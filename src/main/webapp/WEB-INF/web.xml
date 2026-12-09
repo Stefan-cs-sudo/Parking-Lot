@@ -13,6 +13,8 @@
         </form-login-config>
     </login-config>
 
+    <security-role>
+        <role-name>INVOICING</role-name>
+    </security-role>
+
 </web-app>
-
-

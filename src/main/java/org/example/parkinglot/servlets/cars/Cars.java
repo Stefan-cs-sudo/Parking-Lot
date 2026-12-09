@@ -1,4 +1,4 @@
-package org.example.parkinglot.servlets;
+package org.example.parkinglot.servlets.cars;
 
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
@@ -22,13 +22,13 @@ public class Cars extends HttpServlet {
    CarsBean carsBean;
 
 
-   @Override
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-       List<CarDto> cars =carsBean.findAllCars();
-       request.setAttribute("cars",cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request,response);
+        List<CarDto> cars = carsBean.findAllCars();
+        request.setAttribute("cars", cars);
+        request.setAttribute("numberOfFreeParkingSpots", 10 - carsBean.countCars());
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);
     }
 
     @Override
