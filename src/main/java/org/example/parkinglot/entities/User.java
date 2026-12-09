@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -16,8 +17,8 @@ public class User {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @OneToMany(mappedBy = "owner", orphanRemoval = true)
-    private List<Car> cars = new ArrayList<>();
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Collection<Car> cars;
 
     @NotBlank(message = "Username is required")
     @Size(min = 3, max = 100, message = "Username must be between 3 and 100 characters")
@@ -41,7 +42,7 @@ public class User {
         this.id = id;
     }
 
-    public List<Car> getCars() {
+    public Collection<Car> getCars() {
         return cars;
     }
 

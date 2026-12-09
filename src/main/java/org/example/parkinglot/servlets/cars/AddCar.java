@@ -33,15 +33,14 @@ public class AddCar extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String licensePlate=request.getParameter("license_plate");
-        String parkingSpot=request.getParameter("parking_spot");
-        Long userId=Long.parseLong(request.getParameter("owner_id"));
+        String licensePlate = request.getParameter("license_plate");
+        String parkingSpot = request.getParameter("parking_spot");
+        Long userId = Long.parseLong(request.getParameter("owner_id"));
 
-        carsBean.createCar(licensePlate,parkingSpot,userId);
+        carsBean.createCar(licensePlate, parkingSpot, userId);
 
-
+        response.sendRedirect(request.getContextPath() + "/Cars");
     }
-
 
 }
 

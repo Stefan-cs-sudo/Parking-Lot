@@ -34,7 +34,7 @@ public class EditCar extends HttpServlet {
         CarDto car=carsBean.findCarById(carId);
         request.setAttribute("car",car);
 
-        request.getRequestDispatcher("/WEB-INF/views/editCar.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request, response);
 
     }
 
@@ -50,7 +50,7 @@ public class EditCar extends HttpServlet {
 
         carsBean.updateCar(carId,licensePlate,parkingSpot,userId);
 
-        response.sendRedirect(request.getContextPath()+"/Cars");
+        response.sendRedirect(request.getContextPath() + "/Cars");
 
 
     }

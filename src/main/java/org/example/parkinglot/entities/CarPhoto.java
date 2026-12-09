@@ -17,7 +17,8 @@ public class CarPhoto {
     private String fileType;
 
     @Lob
-    @Column(name = "file_content")
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "file_content", columnDefinition = "LONGBLOB", nullable = false)
     private byte[] fileContent;
 
     @OneToOne

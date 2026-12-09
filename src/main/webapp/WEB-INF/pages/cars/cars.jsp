@@ -28,7 +28,11 @@
                             ${car.ownerName}
                     </div>
                     <div class="col">
-                        <img src="${pageContext.request.contextPath}/CarPhotos?id=${car.id}" width="48"/>
+                        <c:if test="${car.hasPhoto}">
+                        <img src="${pageContext.request.contextPath}/CarPhotos?id=${car.id}"
+                             width="48">
+                        </c:if>
+
                     </div>
                     <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
                         <div class="col">

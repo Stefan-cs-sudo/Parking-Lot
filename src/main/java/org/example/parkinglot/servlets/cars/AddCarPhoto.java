@@ -37,7 +37,7 @@ public class AddCarPhoto extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         Long carId = Long.parseLong(request.getParameter("car_id"));
-
+        Boolean hasPhoto = Boolean.parseBoolean(request.getParameter("has_photo"));
         Part filePart = request.getPart("file");
         String fileName = filePart.getSubmittedFileName();
         String fileType = filePart.getContentType();
@@ -47,6 +47,7 @@ public class AddCarPhoto extends HttpServlet {
         }
 
         carsBean.addPhotoToCar(carId, fileName, fileType, fileContent);
+
         response.sendRedirect(request.getContextPath() + "/Cars");
     }
 }

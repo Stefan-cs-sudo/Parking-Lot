@@ -26,6 +26,7 @@ public class CarPhoto extends HttpServlet {
             response.setContentType(photo.getFileType());
             response.setContentLength(photo.getFileContent().length);
             response.getOutputStream().write(photo.getFileContent());
+
         } else {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
